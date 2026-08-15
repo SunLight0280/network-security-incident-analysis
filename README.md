@@ -1,18 +1,18 @@
-# Network Security Incident Analysis: ICMP DoS Attack
+## Overview
 
-## Project Overview
+In this project, I analyzed a simulated cybersecurity incident involving an **ICMP Denial-of-Service (DoS) attack** against a company's internal network.
 
-In this project, I analyzed a cybersecurity incident involving an **ICMP Denial-of-Service (DoS) attack** against a multimedia company. I used the NIST Cybersecurity Framework to evaluate the incident, identify security weaknesses, and develop recommendations for improving the organization's network security.
+I investigated how the attack occurred, identified the security weakness that allowed it to happen, evaluated the impact on network services, and developed security improvements based on the **NIST Cybersecurity Framework**.
 
-The attack caused network services to become unavailable for approximately **two hours**. The incident helped me understand how network misconfigurations can create vulnerabilities and how security teams can use monitoring, prevention, incident response, and recovery procedures to reduce the impact of future attacks.
-
----
+The incident demonstrated how an improperly configured firewall can allow malicious network traffic to overwhelm an organization's resources and interrupt normal business operations.
 
 ## Incident Summary
 
-The company experienced an ICMP flood attack in which a malicious actor sent a large volume of ICMP packets into the organization's network.
+The organization experienced an ICMP flood attack in which a malicious actor sent a large number of ICMP packets into the company's network.
 
-The attack was successful because an **unconfigured firewall** allowed the incoming ICMP traffic to pass through without sufficient restrictions. The large amount of traffic overwhelmed network resources and prevented normal internal network traffic from accessing network services.
+The attack was successful because an **unconfigured firewall** allowed the incoming ICMP traffic to pass through without sufficient restrictions. The large amount of traffic overwhelmed network resources and caused network services to stop responding.
+
+The disruption lasted approximately **two hours**.
 
 ### Impact
 
@@ -20,150 +20,152 @@ The attack was successful because an **unconfigured firewall** allowed the incom
 * Normal internal network traffic was disrupted.
 * Non-critical services had to be taken offline.
 * Critical services had to be restored.
-* The disruption lasted approximately two hours.
+* Business operations were interrupted for approximately two hours.
 * The primary security impact was a loss of **availability**.
-* There was no evidence provided that data was stolen or modified.
 
-### Initial Response
+There was no evidence in the scenario that sensitive data was stolen or modified.
 
-The incident management team responded by:
+## Incident Response
 
-1. Blocking incoming ICMP traffic.
-2. Taking non-critical network services offline.
-3. Restoring critical network services.
-4. Investigating the source and cause of the attack.
+During the incident, I identified the main response actions taken by the organization:
 
-After the investigation, the security team implemented additional protections, including ICMP rate limiting, source IP verification, network monitoring, and IDS/IPS filtering.
+1. Incoming ICMP traffic was blocked.
+2. Non-critical network services were taken offline.
+3. Critical network services were restored.
+4. The security team investigated the cause of the attack.
+5. Additional security controls were implemented after the incident.
 
----
+The investigation determined that the unconfigured firewall was the main vulnerability that allowed the attack to succeed.
 
-# NIST Cybersecurity Framework Analysis
+## NIST Cybersecurity Framework Analysis
 
-## Identify
+### Identify
 
-I identified the incident as a **Denial-of-Service attack**, specifically an **ICMP flood attack**.
+I identified the incident as an **ICMP Denial-of-Service attack**, also known as an ICMP flood or ping flood.
 
-The attacker attempted to overwhelm our network by sending a large number of ICMP packets. The main vulnerability was an **unconfigured firewall** that did not properly restrict incoming ICMP traffic.
+The attacker sent a large volume of ICMP packets to overwhelm network resources and prevent legitimate users from accessing network services.
 
-The affected systems included the firewall, network infrastructure, and network services that depended on the affected network resources.
+The main vulnerability was an improperly configured firewall.
 
-The attack came from an external malicious actor. Because attackers can spoof IP addresses, the source IP addresses observed during the attack may not have represented the attacker's actual location.
+The affected environment included:
 
-The biggest impact was to the **availability** of our network services. The incident lasted about two hours and interrupted normal business operations.
+* Firewall infrastructure
+* Network devices
+* Internal network resources
+* Critical network services
+* Non-critical network services
 
----
+The main security objective affected was **availability**.
 
 ## Protect
 
-To prevent a similar attack, I would make sure all firewalls are properly configured and regularly reviewed.
+To improve the organization's security, I identified several protective measures that should be implemented.
 
-I would use firewall rules to limit unnecessary incoming traffic and apply **ICMP rate limiting** to prevent excessive ICMP packets from overwhelming the network.
+I recommended properly configuring and regularly reviewing firewall rules. Incoming ICMP traffic should be restricted and rate-limited so that excessive traffic cannot overwhelm the network.
 
-I would also use source IP verification to help identify spoofed traffic and make sure the IDS/IPS is properly configured to detect and block suspicious traffic.
+The organization should also use source IP verification to help identify spoofed addresses and maintain properly configured IDS/IPS controls.
 
-Additional improvements I would recommend include:
+Additional recommendations included:
 
 * Regular firewall configuration reviews
 * Vulnerability assessments
-* Secure network-device configurations
+* Secure configuration standards
 * Network segmentation
+* Disabling unnecessary services
 * Regular security updates
-* Disabling unnecessary services and ports
-* Documented firewall change-management procedures
+* Documented firewall change procedures
 
-These controls would reduce the chance of another misconfiguration being exploited.
-
----
+These controls would reduce the organization's exposure to similar attacks.
 
 ## Detect
 
-I would continuously monitor network traffic for abnormal activity. Examples would include sudden increases in ICMP traffic, unusual bandwidth usage, or traffic coming from untrusted external IP addresses.
+I identified continuous network monitoring as an important part of detecting future attacks.
 
-I would use network monitoring tools, firewall logs, and IDS/IPS alerts to identify suspicious activity.
+The organization should monitor for:
 
-I would also establish normal network traffic baselines. This would make it easier to recognize when traffic suddenly deviates from normal behavior.
+* Unusual ICMP traffic
+* Sudden increases in network traffic
+* High bandwidth usage
+* Traffic from untrusted IP addresses
+* Repeated connection attempts
+* IDS/IPS alerts
+* Firewall security events
 
-For user activity, I would monitor:
+I also recommended collecting and reviewing logs from firewalls, IDS/IPS systems, servers, and network devices.
 
-* Successful and failed login attempts
-* Unusual login locations
-* Unexpected privilege changes
-* Unauthorized accounts
-* Suspicious account activity
-* Unusual access to network resources
+A SIEM could be used to correlate security events from different systems and help identify suspicious activity more quickly.
 
-A SIEM solution could also be used to collect and correlate logs from multiple security devices. This would help the security team identify potential threats faster.
-
----
+User activity should also be monitored for unusual login attempts, unexpected privilege changes, unauthorized accounts, and other suspicious behavior.
 
 ## Respond
 
-If another DoS attack occurred, my first step would be to determine which systems are affected and confirm the source and type of malicious traffic.
+For a future DoS attack, I developed a response process focused on quickly identifying, containing, and controlling the incident.
 
-I would then work with the security team to contain the attack by:
+The response would include:
 
-1. Blocking or rate-limiting malicious traffic.
-2. Using the IDS/IPS to filter suspicious traffic.
-3. Isolating affected network segments if necessary.
-4. Temporarily disabling non-critical services.
-5. Protecting critical services and resources.
+1. Identify the affected systems.
+2. Confirm the type of attack.
+3. Block or rate-limit malicious traffic.
+4. Use IDS/IPS controls to filter suspicious traffic.
+5. Isolate affected systems or network segments when necessary.
+6. Disable non-critical services if needed.
+7. Protect critical services.
+8. Preserve security logs and other evidence.
+9. Restore services after the attack has been contained.
+10. Document the incident and conduct a lessons-learned review.
 
-I would preserve important evidence such as firewall logs, IDS/IPS alerts, network traffic information, timestamps, source and destination IP addresses, and bandwidth statistics.
-
-After containing the attack, I would verify that the malicious traffic had stopped before restoring services.
-
-I would also document the incident and conduct a **lessons-learned review** to determine what worked, what did not work, and what security controls should be improved.
-
----
+Important evidence would include firewall logs, IDS/IPS alerts, network traffic information, timestamps, source and destination IP addresses, and bandwidth statistics.
 
 ## Recover
 
-For recovery, I would make sure that the organization has current backups of important firewall and system configurations.
+For recovery, I identified the need for reliable backups and documented recovery procedures.
 
-I would also maintain updated:
+The organization should maintain current copies of:
 
+* Firewall configurations
 * Network diagrams
 * System inventories
-* Firewall configurations
 * Incident-response procedures
-* Contact information
-* Critical-service lists
-* Backup and recovery procedures
+* Critical-service information
+* Backup configurations
 
-I would restore **critical network services first** and verify that they are operating correctly. After that, I would restore non-critical services.
+Critical services should be restored first and tested before non-critical services are brought back online.
 
-Before returning systems to normal operation, I would verify that the firewall and other security controls are properly configured and that the attack has been completely contained.
+During recovery, network traffic should continue to be monitored to ensure that the attack has stopped and does not resume.
 
-During the recovery process, I would continue monitoring network traffic for signs of another attack.
+After recovery, the organization should document lessons learned and update its security and recovery procedures.
 
-After recovery, I would document lessons learned and update the organization's security and recovery procedures. I would also recommend regularly testing the recovery plan so the team is prepared for future cybersecurity incidents.
+## Security Improvements Implemented
 
----
+Following the incident, the organization implemented several important security controls:
 
-## Key Takeaways
+* **ICMP rate limiting** on the firewall
+* **Source IP verification** to help identify spoofed traffic
+* **Network monitoring** to identify abnormal traffic patterns
+* **IDS/IPS filtering** to detect and block suspicious ICMP traffic
 
-This incident showed me how a simple **firewall misconfiguration** can create a significant security risk. It also demonstrated why cybersecurity requires more than just preventing attacks.
-
-A strong security strategy needs to:
-
-* **Identify** vulnerabilities and understand potential threats.
-* **Protect** systems with appropriate security controls.
-* **Detect** abnormal activity as quickly as possible.
-* **Respond** effectively when an incident occurs.
-* **Recover** critical operations and improve security after the incident.
-
-This analysis helped me apply the NIST Cybersecurity Framework to a realistic network security incident and understand how security controls work together throughout the incident lifecycle.
+These controls provide multiple layers of protection against future network-based attacks.
 
 ## Skills Demonstrated
 
-* Incident analysis
+Through this project, I demonstrated knowledge of:
+
 * Network security
-* DoS/ICMP flood analysis
-* Firewall security
-* IDS/IPS concepts
-* Network traffic monitoring
+* Denial-of-Service attacks
+* ICMP traffic
+* Firewall configuration
+* IDS/IPS
+* Network monitoring
 * Incident response
-* Disaster recovery
-* Risk assessment
+* Incident recovery
+* Vulnerability identification
+* Risk mitigation
 * NIST Cybersecurity Framework
-* Security documentation
+
+## Key Takeaways
+
+This project helped me understand how a firewall misconfiguration can create a significant security vulnerability.
+
+I also learned that effective cybersecurity requires multiple layers of protection. Preventive controls alone are not enough. Organizations need the ability to **identify, protect, detect, respond, and recover** from security incidents.
+
+Using the NIST Cybersecurity Framework allowed me to approach the incident from both a technical and organizational perspective and develop a more complete network security strategy.
